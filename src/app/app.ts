@@ -414,11 +414,15 @@ export class App {
     // Blinking block cursor tracks the typing position, but only advertises
     // the console while nothing else holds focus (editor, buttons, modals).
     input.addEventListener('input', () => this.syncConsoleCursor());
-    document.addEventListener('focusin', () => {
+    const updateCursorVisibility = () => {
       const ae = document.activeElement;
       row.classList.toggle('focused', ae === input);
       row.classList.toggle('cursor-hidden', ae !== input && ae !== document.body);
-    });
+    };
+    document.addEventListener('focusin', updateCursorVisibility);
+    // Blurring to a non-focusable target fires no focusin — recompute after
+    // the blur settles instead.
+    document.addEventListener('focusout', () => setTimeout(updateCursorVisibility, 0));
   }
 
   /** Position the console's block cursor right after the typed text. */
