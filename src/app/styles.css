@@ -181,7 +181,8 @@ button:disabled { opacity: 0.4; cursor: default; }
   pointer-events: none;
   animation: caret-blink 1.1s steps(1, end) infinite;
 }
-#console-input-row.focused #console-cursor { display: none; }
+#console-input-row.focused #console-cursor,
+#console-input-row.cursor-hidden #console-cursor { display: none; }
 @keyframes caret-blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }

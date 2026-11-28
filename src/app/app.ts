@@ -1,4 +1,4 @@
-import { EditorView, keymap, lineNumbers, Decoration, type DecorationSet } from '@codemirror/view';
+import { EditorView, keymap, lineNumbers, drawSelection, Decoration, type DecorationSet } from '@codemirror/view';
 import { EditorState, StateEffect, StateField, type Extension } from '@codemirror/state';
 import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
 import { linter, type Diagnostic } from '@codemirror/lint';
@@ -102,6 +102,14 @@ export class App {
   private editorExtensions(): Extension[] {
     return [
       history(),
+      // Draw selection + caret ourselves: CM's native-caret path is black and
+      // invisible on the dark background.
+      drawSelection(),
+      EditorView.theme({
+        '.cm-cursor, .cm-dropCursor': { borderLeft: '2px solid #cdd6f4' },
+        '.cm-selectionBackground': { backgroundColor: 'rgba(69, 71, 90, 0.55)' },
+        '&.cm-focused .cm-selectionBackground': { backgroundColor: 'rgba(88, 91, 112, 0.75)' },
+      }),
       ngibLanguage,
       lineNumbers({
         // Click a line number to toggle a breakpoint.
@@ -403,10 +411,14 @@ export class App {
         this.replSubmit(text);
       }
     });
-    // Blinking block cursor tracks the typing position while unfocused.
+    // Blinking block cursor tracks the typing position, but only advertises
+    // the console while nothing else holds focus (editor, buttons, modals).
     input.addEventListener('input', () => this.syncConsoleCursor());
-    input.addEventListener('focus', () => row.classList.add('focused'));
-    input.addEventListener('blur', () => row.classList.remove('focused'));
+    document.addEventListener('focusin', () => {
+      const ae = document.activeElement;
+      row.classList.toggle('focused', ae === input);
+      row.classList.toggle('cursor-hidden', ae !== input && ae !== document.body);
+    });
   }
 
   /** Position the console's block cursor right after the typed text. */
