@@ -54,7 +54,10 @@ export class Interpreter {
   }
 
   private *execStmt(stmt: Stmt, env: Env): Generator<ExecEvent, void, unknown> {
-    // Every statement announces itself: the debugger's stepping unit.
+    // Every statement announces itself: the debugger's stepping unit. The
+    // innermost frame's range is kept current so paused snapshots show the
+    // executing line of every frame.
+    this.stack[this.stack.length - 1].range = stmt.range;
     yield { type: 'step', range: stmt.range, stack: this.snapshotStack(), env };
 
     switch (stmt.kind) {
