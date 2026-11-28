@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1e1e2e" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>9GIB — 9618 Pseudocode Interpreter</title>
+  </head>
+  <body>
+    <div id="app">
+      <header id="topbar">
+        <div id="brand">9GIB<span id="brand-sub">9618 pseudocode interpreter</span></div>
+        <div id="topbar-actions">
+          <button id="btn-strict" class="tool-btn" title="Strictness checks">✓ Strict</button>
+        </div>
+      </header>
+      <main id="workspace">
+        <section id="editor-pane">
+          <div id="editor-toolbar">
+            <button id="btn-run" class="primary-btn">▶ Run</button>
+            <button id="btn-step" class="tool-btn" disabled>Step</button>
+            <button id="btn-next" class="tool-btn" disabled>Next</button>
+            <button id="btn-continue" class="tool-btn" disabled>Continue</button>
+            <button id="btn-stop" class="danger-btn" disabled>■ Stop</button>
+            <span class="spacer"></span>
+            <button id="btn-files" class="tool-btn">📁 Files</button>
+          </div>
+          <div id="editor-host"></div>
+        </section>
+        <section id="side-pane">
+          <div id="console-pane">
+            <div class="pane-header">Console</div>
+            <div id="console-output"></div>
+            <div id="console-input-row">
+              <span id="console-prompt">›</span>
+              <input id="console-input" autocomplete="off" spellcheck="false" />
+            </div>
+          </div>
+          <div id="debug-pane">
+            <div class="pane-header">Debugger</div>
+            <div id="debug-stack"></div>
+            <div id="debug-vars"></div>
+          </div>
+        </section>
+      </main>
+      <aside id="files-drawer" hidden>
+        <div class="pane-header">Data files <button id="btn-files-close" class="tool-btn">✕</button></div>
+        <div id="files-list"></div>
+        <div id="files-actions">
+          <button id="btn-file-new" class="tool-btn">New</button>
+          <button id="btn-file-upload" class="tool-btn">Upload</button>
+        </div>
+      </aside>
+      <div id="modal-root"></div>
+    </div>
+    <script type="module" src="/src/app/main.ts"></script>
+  </body>
+</html>
