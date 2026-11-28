@@ -92,12 +92,12 @@ export class Runner {
 
   private armPauseFromCurrentDepth(): void {
     // Depth of the current execution point: use the top frame stack size.
-    const stack = this.lastStack;
-    const depth = stack ? stack.length : 1;
+    const depth = this.lastStack ? this.lastStack.length : 1;
     this.stepPause = { mode: 'over', depth };
   }
 
-  private lastStack: FrameInfo[] | null = null;
+  /** Frames at the last pause point (innermost first) — debugger panel data. */
+  lastStack: FrameInfo[] | null = null;
 
   requestStop(): void {
     this.stopRequested = true;

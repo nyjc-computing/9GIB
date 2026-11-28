@@ -1,0 +1,64 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]: 9GIB9618 pseudocode interpreter
+    - button "✓ Strict" [ref=e6] [cursor=pointer]
+  - main [ref=e7]:
+    - generic [ref=e8]:
+      - generic [ref=e9]:
+        - button "▶ Run" [ref=e10] [cursor=pointer]
+        - button "Step" [disabled] [ref=e11]
+        - button "Next" [disabled] [ref=e12]
+        - button "Continue" [disabled] [ref=e13]
+        - button "■ Stop" [disabled] [ref=e14]
+        - button "📁 Files" [ref=e15] [cursor=pointer]
+      - generic [ref=e18]:
+        - generic [ref=e20]:
+          - generic [ref=e21]: "1"
+          - generic [ref=e22]: "2"
+          - generic [ref=e23]: "3"
+          - generic [ref=e24]: "4"
+          - generic [ref=e25]: "5"
+          - generic [ref=e26]: "6"
+          - generic [ref=e27]: "7"
+          - generic [ref=e28]: "8"
+          - generic [ref=e29]: "9"
+          - generic [ref=e30]: "10"
+          - generic [ref=e31]: "11"
+          - generic [ref=e32]: "12"
+        - textbox [ref=e33]:
+          - generic [ref=e34]: // 9618 pseudocode — press Run, or type in the console.
+          - generic [ref=e35]: // Click a line number to set a breakpoint.
+          - generic [ref=e37]: "DECLARE Total : INTEGER"
+          - generic [ref=e38]: Total ← 0
+          - generic [ref=e40]: FOR i ← 1 TO 5
+          - generic [ref=e41]: Total ← Total + i
+          - generic [ref=e42]: NEXT i
+          - generic [ref=e44]: OUTPUT "Sum 1..5 = ", Total
+    - generic [ref=e46]:
+      - generic [ref=e47]:
+        - generic [ref=e48]: Console
+        - generic [ref=e49]:
+          - generic [ref=e50]: 9GIB — 9618 pseudocode interpreter. Type statements below, or press Run.
+          - generic [ref=e69]:
+            - generic [ref=e70]: Sum 1..5 = 15
+            - generic "Source line that produced this output" [ref=e71]: L11
+          - generic [ref=e74]: › x ← 21
+          - generic [ref=e78]: › OUTPUT x * 2
+          - generic [ref=e80]:
+            - generic [ref=e81]: "42"
+            - generic "Source line that produced this output" [ref=e82]: L1
+          - generic [ref=e85]: › PROCEDURE Hi() OUTPUT "hello from proc" ENDPROCEDURE
+        - generic [ref=e52]:
+          - generic [ref=e53]: ›
+          - textbox [active] [ref=e54]
+      - generic [ref=e55]:
+        - generic [ref=e56]: Debugger
+        - generic [ref=e57]: "phase: done"
+  - complementary [ref=e61]:
+    - generic [ref=e62]:
+      - text: Data files
+      - button "✕" [ref=e63] [cursor=pointer]
+    - generic [ref=e64]: No data files yet. New, or write one with OPENFILE/WRITEFILE.
+    - generic [ref=e66]:
+      - button "New" [ref=e67] [cursor=pointer]
+      - button "Upload" [ref=e68] [cursor=pointer]

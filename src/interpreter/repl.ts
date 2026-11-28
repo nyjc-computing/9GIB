@@ -44,7 +44,8 @@ export class ReplSession {
     this.buffer = [];
     this.bufferedFirstError = null;
     // Run; inline definitions register in globals, statements execute.
-    this.runner.run(program, { maxMs: 5000, ...opts });
+    // start() (not run()) so INPUT pauses for the UI to supply values.
+    this.runner.start(program, { maxMs: 5000, ...opts });
     if (this.runner.lastError) {
       return { kind: 'error', phase: this.phase(), error: this.runner.lastError };
     }

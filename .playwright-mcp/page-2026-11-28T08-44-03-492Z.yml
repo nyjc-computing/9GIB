@@ -1,0 +1,55 @@
+- generic [ref=f1e2]:
+  - banner [ref=f1e3]:
+    - generic [ref=f1e4]: 9GIB9618 pseudocode interpreter
+    - button "✓ Strict" [ref=f1e6] [cursor=pointer]
+  - main [ref=f1e7]:
+    - generic [ref=f1e8]:
+      - generic [ref=f1e9]:
+        - button "▶ Run" [ref=f1e10] [cursor=pointer]
+        - button "Step" [disabled] [ref=f1e11]
+        - button "Next" [disabled] [ref=f1e12]
+        - button "Continue" [disabled] [ref=f1e13]
+        - button "■ Stop" [disabled] [ref=f1e14]
+        - button "📁 Files" [ref=f1e15] [cursor=pointer]
+      - generic [ref=f1e18]:
+        - generic [ref=f1e20]:
+          - generic [ref=f1e21]: "1"
+          - generic [ref=f1e22]: "2"
+          - generic [ref=f1e23]: "3"
+          - generic [ref=f1e24]: "4"
+          - generic [ref=f1e25]: "5"
+          - generic [ref=f1e26]: "6"
+          - generic [ref=f1e27]: "7"
+          - generic [ref=f1e28]: "8"
+          - generic [ref=f1e29]: "9"
+          - generic [ref=f1e30]: "10"
+          - generic [ref=f1e31]: "11"
+          - generic [ref=f1e32]: "12"
+        - textbox [ref=f1e33]:
+          - generic [ref=f1e34]: // 9618 pseudocode — press Run, or type in the console.
+          - generic [ref=f1e35]: // Click a line number to set a breakpoint.
+          - generic [ref=f1e37]: "DECLARE Total : INTEGER"
+          - generic [ref=f1e38]: Total ← 0
+          - generic [ref=f1e40]: FOR i ← 1 TO 5
+          - generic [ref=f1e41]: Total ← Total + i
+          - generic [ref=f1e42]: NEXT i
+          - generic [ref=f1e44]: OUTPUT "Sum 1..5 = ", Total
+    - generic [ref=f1e46]:
+      - generic [ref=f1e47]:
+        - generic [ref=f1e48]: Console
+        - generic [ref=f1e49]: 9GIB — 9618 pseudocode interpreter. Type statements below, or press Run.
+        - generic [ref=f1e52]:
+          - generic [ref=f1e53]: ›
+          - textbox [ref=f1e54]
+      - generic [ref=f1e55]:
+        - generic [ref=f1e56]: Debugger
+        - generic [ref=f1e57]: "phase: idle"
+        - generic [ref=f1e59]: No execution yet. Set breakpoints by clicking line numbers, then Run.
+  - complementary [ref=f1e61]:
+    - generic [ref=f1e62]:
+      - text: Data files
+      - button "✕" [ref=f1e63] [cursor=pointer]
+    - generic [ref=f1e64]: No data files yet. New, or write one with OPENFILE/WRITEFILE.
+    - generic [ref=f1e66]:
+      - button "New" [ref=f1e67] [cursor=pointer]
+      - button "Upload" [ref=f1e68] [cursor=pointer]
