@@ -38,7 +38,11 @@
             <div id="console-output"></div>
             <div id="console-input-row">
               <span id="console-prompt">›</span>
-              <input id="console-input" autocomplete="off" spellcheck="false" />
+              <div id="console-input-wrap">
+                <span id="console-mirror" aria-hidden="true"></span>
+                <input id="console-input" autocomplete="off" spellcheck="false" />
+                <span id="console-cursor" aria-hidden="true"></span>
+              </div>
             </div>
           </div>
           <div id="debug-pane">

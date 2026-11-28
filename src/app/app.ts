@@ -91,6 +91,10 @@ export class App {
     this.renderDebugger();
 
     this.consoleLine('sys', '9GIB — 9618 pseudocode interpreter. Type statements below, or press Run.');
+    this.syncConsoleCursor();
+    // Blinking caret visible immediately on desktop; mobile waits for a tap
+    // (auto-focus there can jump the viewport).
+    if (!this.isMobileLayout()) this.focusConsole();
   }
 
   // ---- editor ------------------------------------------------------------
@@ -382,12 +386,14 @@ export class App {
     }
   }
 
-  private wireConsole(): void {    const input = document.getElementById('console-input') as HTMLInputElement;
-    const gutter = document.getElementById('console-prompt')!;
+  private wireConsole(): void {
+    const input = document.getElementById('console-input') as HTMLInputElement;
+    const row = document.getElementById('console-input-row')!;
     input.addEventListener('keydown', (ev) => {
       if (ev.key !== 'Enter') return;
       const text = input.value;
       input.value = '';
+      this.syncConsoleCursor();
       if (this.runner.phase === 'awaiting-input') {
         this.consoleLine('echo', `? ${text}`);
         this.runner.supplyInput(text);
@@ -397,7 +403,19 @@ export class App {
         this.replSubmit(text);
       }
     });
-    void gutter;
+    // Blinking block cursor tracks the typing position while unfocused.
+    input.addEventListener('input', () => this.syncConsoleCursor());
+    input.addEventListener('focus', () => row.classList.add('focused'));
+    input.addEventListener('blur', () => row.classList.remove('focused'));
+  }
+
+  /** Position the console's block cursor right after the typed text. */
+  private syncConsoleCursor(): void {
+    const input = document.getElementById('console-input') as HTMLInputElement;
+    const mirror = document.getElementById('console-mirror')!;
+    const cursor = document.getElementById('console-cursor')!;
+    mirror.textContent = input.value;
+    cursor.style.left = `${mirror.offsetWidth + 1}px`;
   }
 
   private replSubmit(text: string): void {
