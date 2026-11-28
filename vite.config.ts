@@ -39,6 +39,9 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,woff2}'],
+        // Apply new deployments immediately instead of on the second reload.
+        skipWaiting: true,
+        clientsClaim: true,
       },
     }),
   ],
