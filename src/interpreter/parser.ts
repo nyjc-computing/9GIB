@@ -1106,6 +1106,7 @@ function startsStatement(type: Tok): boolean {
     case Tok.KwPutRecord:
     case Tok.KwPublic:
     case Tok.KwPrivate:
+    case Tok.KwSuper:
     case Tok.Ident:
       return true;
     default:
