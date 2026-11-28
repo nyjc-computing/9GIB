@@ -86,6 +86,7 @@ export class App {
 
     this.wireToolbar();
     this.wireConsole();
+    this.wireSideTabs();
     this.renderFiles();
     this.renderDebugger();
 
@@ -228,6 +229,7 @@ export class App {
 
   /** Sync post-run UI: outputs → console, debugger panel, button states. */
   private refreshAfterRun(): void {
+    this.hadOutputs = this.runner.outputs.length > 0;
     for (const o of this.runner.outputs) {
       this.consoleLine('out', o.text, o.line);
     }
@@ -242,12 +244,20 @@ export class App {
     }
     if (this.runner.phase === 'awaiting-input') {
       this.consoleLine('sys', 'Program is waiting for INPUT — type a value below.');
+      this.showMobileTab('console');
+    } else if (this.runner.phase === 'paused') {
+      this.showMobileTab('debug');
+    } else if (this.runner.phase === 'done' && this.hadOutputs) {
+      this.showMobileTab('console');
     }
     if (this.runner.phase === 'done' || this.runner.phase === 'error') {
       void this.flushVfs();
     }
     this.focusConsole();
   }
+
+  /** Whether the last run produced console output (for mobile tab switching). */
+  private hadOutputs = false;
 
   private updateButtons(): void {
     const $ = (id: string) => document.getElementById(id) as HTMLButtonElement;
@@ -344,8 +354,35 @@ export class App {
 
   // ---- console ----------------------------------------------------------------
 
-  private wireConsole(): void {
-    const input = document.getElementById('console-input') as HTMLInputElement;
+  /** On narrow screens the bottom pane shows Console or Debugger via tabs. */
+  private wireSideTabs(): void {
+    const pane = document.getElementById('side-pane')!;
+    const tabConsole = document.getElementById('tab-console')!;
+    const tabDebug = document.getElementById('tab-debug')!;
+    const setMode = (mode: 'console' | 'debug') => {
+      pane.classList.toggle('mode-console', mode === 'console');
+      pane.classList.toggle('mode-debug', mode === 'debug');
+      tabConsole.classList.toggle('active', mode === 'console');
+      tabDebug.classList.toggle('active', mode === 'debug');
+    };
+    tabConsole.addEventListener('click', () => setMode('console'));
+    tabDebug.addEventListener('click', () => setMode('debug'));
+  }
+
+  private isMobileLayout(): boolean {
+    return window.matchMedia('(max-width: 820px)').matches;
+  }
+
+  private showMobileTab(mode: 'console' | 'debug'): void {
+    if (!this.isMobileLayout()) return;
+    const pane = document.getElementById('side-pane')!;
+    const want = mode === 'console' ? 'mode-console' : 'mode-debug';
+    if (!pane.classList.contains(want)) {
+      document.getElementById(mode === 'console' ? 'tab-console' : 'tab-debug')!.click();
+    }
+  }
+
+  private wireConsole(): void {    const input = document.getElementById('console-input') as HTMLInputElement;
     const gutter = document.getElementById('console-prompt')!;
     input.addEventListener('keydown', (ev) => {
       if (ev.key !== 'Enter') return;

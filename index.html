@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="theme-color" content="#1e1e2e" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <title>9GIB — 9618 Pseudocode Interpreter</title>
@@ -28,7 +28,11 @@
           </div>
           <div id="editor-host"></div>
         </section>
-        <section id="side-pane">
+        <section id="side-pane" class="mode-console">
+          <div id="side-tabs">
+            <button id="tab-console" class="side-tab active">Console</button>
+            <button id="tab-debug" class="side-tab">Debugger</button>
+          </div>
           <div id="console-pane">
             <div class="pane-header">Console</div>
             <div id="console-output"></div>
