@@ -10,7 +10,10 @@
   <body>
     <div id="app">
       <header id="topbar">
-        <div id="brand">9GIB<span id="brand-sub">9618 pseudocode interpreter</span></div>
+        <div id="topbar-left">
+          <button id="btn-files" class="tool-btn" title="Data files">📁 Files</button>
+          <div id="brand">9GIB<span id="brand-sub">9618 pseudocode interpreter</span></div>
+        </div>
         <div id="topbar-actions">
           <button id="btn-strict" class="tool-btn" title="Strictness checks">✓ Strict</button>
         </div>
@@ -23,8 +26,6 @@
             <button id="btn-next" class="tool-btn" disabled>Next</button>
             <button id="btn-continue" class="tool-btn" disabled>Continue</button>
             <button id="btn-stop" class="danger-btn" disabled>■ Stop</button>
-            <span class="spacer"></span>
-            <button id="btn-files" class="tool-btn">📁 Files</button>
           </div>
           <div id="editor-host"></div>
         </section>

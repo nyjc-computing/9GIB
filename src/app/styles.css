@@ -37,6 +37,8 @@ html, body, #app {
   border-bottom: 1px solid var(--overlay);
 }
 
+#topbar-left { display: flex; align-items: center; gap: 12px; }
+
 #brand { font-weight: 700; color: var(--accent); font-size: 16px; }
 #brand-sub { color: var(--fg-dim); font-weight: 400; margin-left: 10px; font-size: 12px; }
 

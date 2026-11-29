@@ -567,6 +567,7 @@ export class App {
     const drawer = document.getElementById('files-drawer')!;
     const visible = show ?? drawer.hidden;
     drawer.hidden = !visible;
+    document.getElementById('btn-files')?.classList.toggle('on', visible);
     if (visible) this.renderFiles();
   }
 
