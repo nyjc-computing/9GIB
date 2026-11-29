@@ -210,12 +210,12 @@ button:disabled { opacity: 0.4; cursor: default; }
 
 #files-drawer {
   position: fixed;
-  right: 0;
+  left: 0;
   top: var(--topbar-h);
   bottom: 0;
   width: min(340px, 88vw);
   background: var(--bg-panel);
-  border-left: 1px solid var(--overlay);
+  border-right: 1px solid var(--overlay);
   display: flex;
   flex-direction: column;
   z-index: 20;
