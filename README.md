@@ -37,7 +37,8 @@ The 2026 guide leaves some behaviour unspecified. Choices made (see also the int
 
 - ASCII conveniences accepted: `<-` for `←`, `-`/`–`/`−` all read as minus, `'` and `ꞌ` both
   quote CHAR literals, keywords accepted in any case, `PRINT` ≈ `OUTPUT`, `ELSE IF` chains,
-  `LEFT()` added to the guide's string functions.
+  `LEFT()` added to the guide's string functions. Typing `<-` in the editor or console
+  autocorrects to `←` as you type (undo restores it; pasted `<-` is left alone).
 - `AND`/`OR` short-circuit. `INT()` truncates toward zero. `MOD`/`DIV` follow Pascal-style
   truncated division. `enum + n` yields the successor value. After a normal `FOR` exit the
   loop variable retains `value2`. Inside methods, bare identifiers resolve to instance

@@ -102,6 +102,19 @@ export class App {
   private editorExtensions(): Extension[] {
     return [
       history(),
+      // Typing "<" then "-" becomes "←" (undo restores "<-"; pasted "<-" is
+      // untouched and also valid — the interpreter accepts both spellings).
+      EditorView.inputHandler.of((view, from, to, text) => {
+        if (text === '-' && from > 0 && view.state.doc.sliceString(from - 1, from) === '<') {
+          view.dispatch({
+            changes: { from: from - 1, to, insert: '←' },
+            selection: { anchor: from },
+            userEvent: 'input.type',
+          });
+          return true;
+        }
+        return false;
+      }),
       // Draw selection + caret ourselves: CM's native-caret path is black and
       // invisible on the dark background.
       drawSelection(),
@@ -413,7 +426,16 @@ export class App {
     });
     // Blinking block cursor tracks the typing position, but only advertises
     // the console while nothing else holds focus (editor, buttons, modals).
-    input.addEventListener('input', () => this.syncConsoleCursor());
+    input.addEventListener('input', () => {
+      // "<" + "-" typed at the caret becomes "←", same as in the editor.
+      const v = input.value;
+      const caret = input.selectionStart ?? v.length;
+      if (caret >= 2 && v[caret - 2] === '<' && v[caret - 1] === '-') {
+        input.value = v.slice(0, caret - 2) + '←' + v.slice(caret);
+        input.setSelectionRange(caret - 1, caret - 1);
+      }
+      this.syncConsoleCursor();
+    });
     const updateCursorVisibility = () => {
       const ae = document.activeElement;
       row.classList.toggle('focused', ae === input);
