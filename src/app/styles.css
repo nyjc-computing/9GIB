@@ -58,8 +58,15 @@ button:disabled { opacity: 0.4; cursor: default; }
 .danger-btn { color: var(--red); }
 .tool-btn.on { border-color: var(--green); color: var(--green); }
 
+#main-area {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
 #workspace {
   flex: 1;
+  min-width: 0;
   display: grid;
   grid-template-columns: 1fr 420px;
   min-height: 0;
@@ -210,17 +217,15 @@ button:disabled { opacity: 0.4; cursor: default; }
 .var-value { color: var(--fg); white-space: pre-wrap; }
 .vars-header { color: var(--fg-dim); font-size: 11px; text-transform: uppercase; margin: 8px 0 2px; }
 
+/* Docked sidebar: part of the layout flow — the workspace flexes around it. */
 #files-drawer {
-  position: fixed;
-  left: 0;
-  top: var(--topbar-h);
-  bottom: 0;
-  width: min(340px, 88vw);
+  flex: 0 0 auto;
+  width: min(340px, 40vw);
+  min-height: 0;
   background: var(--bg-panel);
   border-right: 1px solid var(--overlay);
   display: flex;
   flex-direction: column;
-  z-index: 20;
 }
 #files-drawer[hidden] { display: none; }
 #files-list { flex: 1; overflow-y: auto; padding: 8px 10px; }
@@ -298,6 +303,15 @@ button:disabled { opacity: 0.4; cursor: default; }
 
   #brand-sub { display: none; }
   #topbar button { padding: 5px 9px; }
+
+  /* Sidebar docks above the workspace and takes a bounded strip. */
+  #main-area { flex-direction: column; }
+  #files-drawer {
+    width: 100%;
+    max-height: 45%;
+    border-right: none;
+    border-bottom: 1px solid var(--overlay);
+  }
 
   #workspace {
     display: flex;

@@ -18,49 +18,51 @@
           <button id="btn-strict" class="tool-btn" title="Strictness checks">✓ Strict</button>
         </div>
       </header>
-      <main id="workspace">
-        <section id="editor-pane">
-          <div id="editor-toolbar">
-            <button id="btn-run" class="primary-btn">▶ Run</button>
-            <button id="btn-step" class="tool-btn" disabled>Step</button>
-            <button id="btn-next" class="tool-btn" disabled>Next</button>
-            <button id="btn-continue" class="tool-btn" disabled>Continue</button>
-            <button id="btn-stop" class="danger-btn" disabled>■ Stop</button>
+      <div id="main-area">
+        <aside id="files-drawer" hidden>
+          <div class="pane-header">Data files <button id="btn-files-close" class="tool-btn">✕</button></div>
+          <div id="files-list"></div>
+          <div id="files-actions">
+            <button id="btn-file-new" class="tool-btn">New</button>
+            <button id="btn-file-upload" class="tool-btn">Upload</button>
           </div>
-          <div id="editor-host"></div>
-        </section>
-        <section id="side-pane" class="mode-console">
-          <div id="side-tabs">
-            <button id="tab-console" class="side-tab active">Console</button>
-            <button id="tab-debug" class="side-tab">Debugger</button>
-          </div>
-          <div id="console-pane">
-            <div class="pane-header">Console</div>
-            <div id="console-output"></div>
-            <div id="console-input-row">
-              <span id="console-prompt">›</span>
-              <div id="console-input-wrap">
-                <span id="console-mirror" aria-hidden="true"></span>
-                <input id="console-input" autocomplete="off" spellcheck="false" />
-                <span id="console-cursor" aria-hidden="true"></span>
+        </aside>
+        <main id="workspace">
+          <section id="editor-pane">
+            <div id="editor-toolbar">
+              <button id="btn-run" class="primary-btn">▶ Run</button>
+              <button id="btn-step" class="tool-btn" disabled>Step</button>
+              <button id="btn-next" class="tool-btn" disabled>Next</button>
+              <button id="btn-continue" class="tool-btn" disabled>Continue</button>
+              <button id="btn-stop" class="danger-btn" disabled>■ Stop</button>
+            </div>
+            <div id="editor-host"></div>
+          </section>
+          <section id="side-pane" class="mode-console">
+            <div id="side-tabs">
+              <button id="tab-console" class="side-tab active">Console</button>
+              <button id="tab-debug" class="side-tab">Debugger</button>
+            </div>
+            <div id="console-pane">
+              <div class="pane-header">Console</div>
+              <div id="console-output"></div>
+              <div id="console-input-row">
+                <span id="console-prompt">›</span>
+                <div id="console-input-wrap">
+                  <span id="console-mirror" aria-hidden="true"></span>
+                  <input id="console-input" autocomplete="off" spellcheck="false" />
+                  <span id="console-cursor" aria-hidden="true"></span>
+                </div>
               </div>
             </div>
-          </div>
-          <div id="debug-pane">
-            <div class="pane-header">Debugger</div>
-            <div id="debug-stack"></div>
-            <div id="debug-vars"></div>
-          </div>
-        </section>
-      </main>
-      <aside id="files-drawer" hidden>
-        <div class="pane-header">Data files <button id="btn-files-close" class="tool-btn">✕</button></div>
-        <div id="files-list"></div>
-        <div id="files-actions">
-          <button id="btn-file-new" class="tool-btn">New</button>
-          <button id="btn-file-upload" class="tool-btn">Upload</button>
-        </div>
-      </aside>
+            <div id="debug-pane">
+              <div class="pane-header">Debugger</div>
+              <div id="debug-stack"></div>
+              <div id="debug-vars"></div>
+            </div>
+          </section>
+        </main>
+      </div>
       <div id="modal-root"></div>
     </div>
     <script type="module" src="/src/app/main.ts"></script>
